@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>A Little Christmas Melody</title>
+       
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="snowfall"></div>
+        <header class="hero">
+
+            <p class="eyebrow">DECEMBER 2026 · A LITTLE GIFT</p>
+
+          <h1>A Little Christmas Melody</h1>
+
+          <p class="subtitle">A wonderful gift is even better with a lovely music</p>
+        </header>
+
+        <main>
+            <section class="music-card">
+                <div class="album-art">
+                    <div class="pine pine-left">🌿</div>
+                    <div class="pine pine-right">🌿</div>
+                    <button class="squirrel" id="squirrel-trigger"
+                    type="button" aria-label="Reveal a Christmas message">
+                    <img src="squirrel.png" alt="Cute squirrel">
+                    </button>
+
+                    <p id="secret-message" class="secret-message" hidden>
+                        The little squirrel friend left something special for you...
+                    </p>
+            
+                    <h2>Merry Christmas</h2>
+                    <p>Surprise ♡</p>
+
+                    <div class="acorn">🌰</div>
+                    <div class="snowfall" aria-hidden="true">
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                    </div>
+                </div>
+                <div class="song-info"> 
+                    <h2>Love Story · Taylor Swift</h2>
+                    <p>Hope you like it ♡</p>
+                </div>
+                <div class="music-player">
+                    <audio id="my-audio"></audio>
+                    <button id="play-button" arial-label="Play music">▶</button>
+                    <div class="player-details">
+                        <p id="music-status">Your melody is waiting</p>
+                        <div class="progress-container">
+                            <span id="current-time">0:00</span>
+                            <input
+                            type="range"
+                            id="progress-bar"
+                            value="0"
+                            min="0"
+                            max="100"
+                            >
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>"A little melody, a little magic, just for you."</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
