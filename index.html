@@ -1,77 +1,171 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>A Little Christmas Melody</title>
-       
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="snowfall"></div>
-        <header class="hero">
+    <title>A Little Christmas Melody</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-            <p class="eyebrow">DECEMBER 2026 · A LITTLE GIFT</p>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-          <h1>A Little Christmas Melody</h1>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-          <p class="subtitle">A wonderful gift is even better with a lovely music</p>
-        </header>
+<body>
+    
 
-        <main>
-            <section class="music-card">
-                <div class="album-art">
-                    <div class="pine pine-left">🌿</div>
-                    <div class="pine pine-right">🌿</div>
-                    <button class="squirrel" id="squirrel-trigger"
-                    type="button" aria-label="Reveal a Christmas message">
+    <section class="letter-intro" id="letter-intro">
+
+        <p class="intro-subtitle">A LITTLE CHRISTMAS SURPRISE</p>
+
+        <h1>Something special is waiting...</h1>
+
+        <div class="envelope-container" id="envelope-trigger">
+
+            <div class="envelope">
+
+                <div class="envelope-flap"></div>
+
+                <div class="letter-paper">
+                <div class="envelope-letter">
+    <h2>🌻My Dear Friend🌻</h2>
+
+    <p>🎄Christmas is comingggggggggg🎄</p>
+
+    <p>
+        Bảo thân chúc Châu cùng gia đình có một mùa Giáng Sinh ấm áp, an lành, và hạnh phúc 
+        
+        
+    </p>
+
+    <p>
+        Hy vọng món quà này sẽ như một người bạn nhỏ, cùng Châu đồng hành trong mọi khoảng khắc đáng nhớ của cuộc sống.
+    </p>
+
+    <p>
+        Happy Christmas🥰
+    </p>
+
+    <p class="letter-signature">From Bảo Víp Pro</p>
+</div>
+            </div>
+
+            <img class="letter-squirrel" src="squirrel.png" alt="A little Christmas squirrel">
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-seal">♥</div>
+
+            </div>
+
+        </div>
+
+        <p class="envelope-hint">Tap the envelope to open it ♡</p>
+
+    </section>
+
+    <div class="snowfall"></div>
+
+    <header class="hero">
+
+        <p class="eyebrow">DECEMBER 2026 · A LITTLE GIFT</p>
+
+        <h1>A Little Christmas Melody</h1>
+
+        <p class="subtitle">
+            A wonderful gift is even better with lovely music.
+        </p>
+
+    </header>
+
+    <main>
+
+        <section class="music-card">
+
+            <div class="album-art">
+
+                <div class="pine pine-left">🌿</div>
+                <div class="pine pine-right">🌿</div>
+
+                <button
+                    class="squirrel"
+                    id="squirrel-trigger"
+                    type="button"
+                    aria-label="Reveal a Christmas message">
+
                     <img src="squirrel.png" alt="Cute squirrel">
-                    </button>
 
-                    <p id="secret-message" class="secret-message" hidden>
-                        The little squirrel friend left something special for you...
-                    </p>
-            
-                    <h2>Merry Christmas</h2>
-                    <p>Surprise ♡</p>
+                </button>
 
-                    <div class="acorn">🌰</div>
-                    <div class="snowfall" aria-hidden="true">
-                        <span>❄</span>
-                        <span>❄</span>
-                        <span>❄</span>
-                        <span>❄</span>
-                        <span>❄</span>
-                    </div>
+                <p id="secret-message" class="secret-message" hidden>
+                    The little squirrel friend left something special for you...
+                </p>
+
+                <h2>Merry Christmas</h2>
+                <p>Surprise</p>
+
+                <div class="acorn">🌰</div>
+
+                <div class="snowfall" aria-hidden="true">
+                    <span>❄</span>
+                    <span>❄</span>
+                    <span>❄</span>
+                    <span>❄</span>
+                    <span>❄</span>
                 </div>
-                <div class="song-info"> 
-                    <h2>Love Story · Taylor Swift</h2>
-                    <p>Hope you like it ♡</p>
-                </div>
-                <div class="music-player">
-                    <audio id="my-audio"></audio>
-                    <button id="play-button" arial-label="Play music">▶</button>
-                    <div class="player-details">
-                        <p id="music-status">Your melody is waiting</p>
-                        <div class="progress-container">
-                            <span id="current-time">0:00</span>
-                            <input
+
+            </div>
+
+            <div class="song-info">
+
+                <h2>Love Story · Taylor Swift</h2>
+                <p>Hope you like it he he:))</p>
+
+            </div>
+
+            <div class="music-player">
+
+                <audio id="my-audio" src="Choosen.m4a" preload="metadata"></audio>
+
+                <button id="play-button" aria-label="Play music">
+                    ▶
+                </button>
+
+                <div class="player-details">
+
+                    <p id="music-status">Enjoyyy</p>
+
+                    <div class="progress-container">
+
+                        <span id="current-time">0:00</span>
+
+                        <input
                             type="range"
                             id="progress-bar"
                             value="0"
                             min="0"
-                            max="100"
-                            >
-                            <span id="duration">0:00</span>
-                        </div>
+                            max="100">
+
+                        <span id="duration">0:00</span>
+
                     </div>
+
                 </div>
-            </section>
-        </main>
-        <footer>
-            <p>"A little melody, a little magic, just for you."</p>
-        </footer>
-        <script src="script.js"></script>
-    </body>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>"Ein wenig Musik, ein wenig Magie, nur für dich."</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
 </html>

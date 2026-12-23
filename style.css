@@ -7,9 +7,9 @@
 body {
     background-color: #f4efe7;
     color: #55483D;
-    font-family: Georgia, serif;
+    font-family: 'Poppins', sans-serif;
 
-    min-height: 100vh;
+    min-height: 100px;
     
     display: flex;
     flex-direction: column;
@@ -127,7 +127,7 @@ p {
 }
 
 .album-art::before {
-    content: "✧     ·     ✦     ·     ✧";
+    content: ""✧     ·     ✦     ·     ✧"";
 
     position: absolute;
     top: 25px;
@@ -415,4 +415,423 @@ footer {
     .squirrel img {
         width: 105px;
     }
+}
+.letter-intro {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b69a70;
+    margin-bottom: 18px;
+}
+
+.letter-intro h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    color: #55483D;
+    margin-bottom: 35px;
+}
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+    margin-top: 160px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 185px;
+    background: #e8cdbb;
+    border: 1px solid #d9bba6;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(90, 70, 50, 0.12);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.envelope-container:hover .envelope:not(.open) {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.letter-paper {
+    position: absolute;
+    width: 360px;
+    height: 440px;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.envelope-letter {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    background: #fffdf7;
+    border: 1px solid #eadfce;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(90, 70, 50, 0.12);
+
+    display: block;
+    padding: 25px 24px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.envelope-letter h2 {
+    font-family: 'Caveat', cursive;
+    text-align: center;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.envelope-letter p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 13px;
+}
+
+.envelope-letter .letter-signature {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    text-align: right;
+    margin-top: 18px;
+}
+
+.envelope-letter span {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #a77c70;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e8cdbb;
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #dcbba8;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    backface-visibility: hidden;
+    z-index: 4;
+}
+
+.envelope-seal {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #c77d7d;
+    color: #fffaf3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    z-index: 5;
+    box-shadow: 0 2px 5px rgba(90, 50, 50, 0.15);
+    transition: opacity 0.3s ease;
+}
+
+.envelope.open {
+    overflow: visible;
+    transform: translateY(-5px);
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter-paper {
+    opacity: 1;
+    animation:
+        paperFlight 2.2s cubic-bezier(.2, .8, .2, 1) forwards,
+        paperFloat 3s ease-in-out 2.2s infinite;
+}
+
+@keyframes paperFlight {
+    0% {
+        transform: translate(-50%, 0) rotate(0deg);
+    }
+
+    45% {
+        transform: translate(-50%, -230px) rotate(-5deg);
+    }
+
+    75% {
+        transform: translate(-50%, -170px) rotate(3deg);
+    }
+
+    100% {
+        transform: translate(-50%, -150px) rotate(0deg);
+    }
+}
+
+@keyframes paperFloat {
+    0%, 100% {
+        transform: translate(-50%, -150px);
+    }
+
+    50% {
+        transform: translate(-50%, -165px);
+    }
+}
+
+.letter-squirrel {
+    position: absolute;
+    width: 75px;
+    height: auto;
+
+    left: calc(50% + 95px);
+    top: 8px;
+
+    transform: translate(-50%, -150px);
+    opacity: 1;
+
+    z-index: 7;
+    pointer-events: none;
+}
+
+.envelope.open .letter-squirrel {
+    opacity: 1;
+
+    animation:
+        squirrelFlight 2.2s cubic-bezier(.2, .8, .2, 1) forwards,
+        letterSquirrelFloat 3s ease-in-out 2.2s infinite;
+}
+
+@keyframes squirrelFlight {
+    0% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, 0) scale(.5);
+    }
+
+    18% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, -225px) rotate(-10deg) scale(1.1);
+    }
+
+    36% {
+        left: calc(50% - 135px);
+        top: 8px;
+        transform: translate(-50%, -170px) rotate(-22deg);
+    }
+
+    54% {
+        left: calc(50% - 135px);
+        top: 8px;
+        transform: translate(-50%, -25px) rotate(-12deg);
+    }
+
+    70% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, 85px) rotate(8deg);
+    }
+
+    86% {
+        left: calc(50% + 135px);
+        top: 8px;
+        transform: translate(-50%, -20px) rotate(18deg);
+    }
+
+    100% {
+        left: calc(50% + 135px);
+        top: 8px;
+        transform: translate(-50%, -150px) rotate(0deg);
+    }
+}
+
+@keyframes letterSquirrelFloat {
+    0%, 100% {
+        transform: translate(-50%, -150px);
+    }
+
+    50% {
+        transform: translate(-50%, -165px);
+    }
+}
+
+.envelope-hint {
+    font-size: 13px;
+    color: #a28e7d;
+    margin-top: 12px;
+    animation: hintFloat 2s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-intro h1 {
+        font-size: 29px;
+    }
+
+    .envelope {
+        width: 270px;
+        height: 165px;
+    }
+
+    .letter-paper {
+        width: 250px;
+        height: 215px;
+    }
+
+    .envelope.open .letter-squirrel {
+    opacity: 1;
+    animation:
+        squirrelFlight 2.2s cubic-bezier(.2, .8, .2, 1) forwards,
+        letterSquirrelFloat 3s ease-in-out 2.2s infinite;
+}
+
+    @keyframes squirrelFlightMobile {
+    0% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, 0) scale(.5);
+    }
+
+    18% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, -205px) rotate(-10deg) scale(1.1);
+    }
+
+    36% {
+        left: calc(50% - 120px);
+        top: 8px;
+        transform: translate(-50%, -155px) rotate(-22deg);
+    }
+
+    54% {
+        left: calc(50% - 120px);
+        top: 8px;
+        transform: translate(-50%, -15px) rotate(-12deg);
+    }
+
+    70% {
+        left: 50%;
+        top: 8px;
+        transform: translate(-50%, 80px) rotate(8deg);
+    }
+
+    86% {
+        left: calc(50% + 120px);
+        top: 8px;
+        transform: translate(-50%, -10px) rotate(18deg);
+    }
+
+    100% {
+        left: calc(50% + 108px);
+        top: 8px;
+        transform: translate(-50%, -140px) rotate(0deg);
+    }
+}
+    @keyframes paperFlight {
+        0% {
+            transform: translate(-50%, 0);
+        }
+
+        45% {
+            transform: translate(-50%, -210px) rotate(-5deg);
+        }
+
+        75% {
+            transform: translate(-50%, -155px) rotate(3deg);
+        }
+
+        100% {
+            transform: translate(-50%, -140px);
+        }
+    }
+
+    @keyframes paperFloat {
+        0%, 100% {
+            transform: translate(-50%, -140px);
+        }
+
+        50% {
+            transform: translate(-50%, -155px);
+        }
+    }
+
+    @keyframes letterSquirrelFloatMobile {
+    0%, 100% {
+        transform: translate(-50%, -140px);
+    }
+
+    50% {
+        transform: translate(-50%, -155px);
+    }
+}
+}
+
+.envelope.open .letter-paper {
+    pointer-events: auto;
+}
+
+.envelope.open .envelope-front {
+    z-index: 1;
+}
+
+.envelope-hint {
+    transition: opacity 0.4s ease;
+}
+
+.envelope.open ~ .envelope-hint {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body:has(.envelope.open) .envelope-hint {
+    display: none !important;
 }
